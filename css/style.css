@@ -1,0 +1,131 @@
+@font-face {
+  font-family: 'Luckiest Guy';
+  src: url('../fonts/LuckiestGuy-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+:root { --ink: #1a1020; --gold: #f5b700; --gold-light: #ffe066; --purple: #8a3fd6; --belly: #e2a3f2; --red: #d7263d; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #8fd3ff; color: #fff;
+  font-family: 'Luckiest Guy', 'Arial Black', system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+.stroke, h2, .btn, .logo div, .pill, #hud-msg, #hud-intro div, .rank, #end-stats, .tb {
+  -webkit-text-stroke: 0.14em var(--ink); paint-order: stroke fill;
+}
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+.hud-left, .hud-right { position: absolute; top: 14px; display: flex; gap: 10px; align-items: center; }
+.hud-left { left: 14px; }
+.hud-right { right: 14px; }
+.pill {
+  background: rgba(26, 16, 32, 0.55); border: 4px solid var(--ink); border-radius: 999px; padding: 4px 16px 0;
+  font-size: 28px; display: flex; align-items: center; gap: 8px; min-height: 52px;
+}
+.pill .sub { font-size: 16px; opacity: 0.8; }
+.pill.time { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); font-size: 24px; }
+.heart { width: 30px; height: 28px; display: inline-block; transition: transform 0.2s; }
+.heart.off { filter: grayscale(1) brightness(0.45); transform: scale(0.8); }
+.coin-ico {
+  width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ink); display: inline-block;
+  background: radial-gradient(circle at 42% 50%, #d49a00 0 34%, transparent 35%), radial-gradient(circle at 58% 42%, #ffe98a 0 30%, transparent 31%), #ffd23a;
+}
+.fish { font-size: 28px; filter: grayscale(1) brightness(0.5); transition: transform 0.3s, filter 0.3s; }
+.fish.on { filter: none; transform: scale(1.15); }
+.icon-btn {
+  pointer-events: auto; width: 52px; height: 52px; border-radius: 50%; border: 4px solid var(--ink);
+  background: rgba(255, 255, 255, 0.92); color: var(--ink); font-family: inherit; font-size: 20px; cursor: pointer; box-shadow: 0 4px 0 var(--ink);
+}
+#hud-msg {
+  position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%) scale(0.7); opacity: 0;
+  font-size: clamp(30px, 6vh, 56px); color: var(--gold-light); white-space: nowrap; text-shadow: 0 0.08em 0 var(--ink);
+}
+#hud-msg.show { animation: pop 1.6s ease forwards; }
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  22%, 78% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -70%) scale(1); }
+}
+#hud-intro { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); text-align: center; transition: opacity 0.6s; }
+#hud-intro .n { font-size: 26px; color: var(--belly); }
+#hud-intro .t { font-size: clamp(40px, 8vh, 76px); color: var(--gold-light); text-shadow: 0 0.08em 0 var(--ink); }
+#hud-help {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-family: system-ui, sans-serif; font-size: 15px;
+  background: rgba(26, 16, 32, 0.55); padding: 8px 16px; border-radius: 14px; transition: opacity 0.8s; white-space: nowrap;
+}
+#hud-help b { color: var(--gold-light); }
+
+/* ---------- Écrans ---------- */
+.screen {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; padding: 20px; text-align: center; z-index: 10;
+}
+.screen.dim { background: rgba(26, 16, 32, 0.55); }
+#screen-title { justify-content: space-between; padding: 6vh 20px 4vh; background: linear-gradient(rgba(26, 16, 32, 0.15), transparent 40%, rgba(26, 16, 32, 0.45)); }
+.logo { transform: rotate(-3deg); animation: bob 3s ease-in-out infinite; line-height: 0.9; }
+.logo .l1 { font-size: clamp(56px, 13vh, 128px); color: var(--gold-light); }
+.logo .l2 { font-size: clamp(30px, 6.5vh, 62px); color: #fff; margin-left: 1.2em; }
+.logo .l2 span { color: #ff5a5a; }
+.logo .l3 { font-size: clamp(20px, 4vh, 36px); color: var(--belly); margin-top: 0.3em; }
+.logo div { text-shadow: 0 0.08em 0 var(--ink), 0 0.16em 0.3em rgba(0, 0, 0, 0.35); }
+@keyframes bob { 50% { transform: rotate(-1.5deg) translateY(-6px); } }
+h2 { margin: 0; font-weight: normal; font-size: clamp(30px, 6vh, 52px); color: var(--gold-light); }
+.btn {
+  font-family: inherit; font-size: clamp(22px, 4vh, 36px); color: #fff; letter-spacing: 1px; padding: 0.42em 1.4em 0.28em;
+  border: 4px solid var(--ink); border-radius: 999px; cursor: pointer; box-shadow: 0 6px 0 var(--ink); transition: transform 0.08s;
+}
+.btn:hover { transform: translateY(-2px) scale(1.03); }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+.btn.play { background: linear-gradient(#ffd54a, #f5b700); }
+.btn.blue { background: linear-gradient(#6aa8ff, #2f6fdb); }
+.btn.grey { background: linear-gradient(#8a7d96, #5a4d66); }
+.btn.small { font-size: 18px; }
+.pair { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; max-width: 920px; font-family: system-ui, sans-serif;
+  font-size: 15px; background: rgba(26, 16, 32, 0.6); padding: 10px 18px; border-radius: 16px;
+}
+.controls b { color: var(--gold-light); }
+.best { font-size: 18px; color: var(--gold-light); -webkit-text-stroke: 0.12em var(--ink); paint-order: stroke fill; min-height: 1em; }
+.icon-btn.corner { position: absolute; top: 16px; right: 16px; }
+.title-bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.box {
+  background: linear-gradient(#7d4fd0, #5a2399); border: 5px solid var(--ink); border-radius: 28px; padding: 22px 36px;
+  display: flex; flex-direction: column; gap: 12px; align-items: center; box-shadow: 0 10px 0 var(--ink); max-width: 92vw;
+}
+.rank { font-size: 56px; color: var(--gold-light); letter-spacing: 6px; }
+#end-stats { display: grid; grid-template-columns: auto auto; gap: 4px 28px; font-size: 22px; text-align: left; }
+#end-stats .v { color: var(--gold-light); text-align: right; }
+.record { color: var(--gold-light); font-size: 18px; min-height: 1em; }
+#loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 36px; background: #2f8fe6; z-index: 50; }
+#fps { position: fixed; left: 8px; bottom: 8px; font: 12px monospace; background: rgba(0, 0, 0, 0.5); padding: 2px 6px; z-index: 60; }
+
+/* ---------- Tactile ---------- */
+#touch { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+#t-zone { position: absolute; left: 0; top: 80px; bottom: 0; width: 50%; pointer-events: auto; }
+#t-stick {
+  position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.7);
+  background: rgba(26, 16, 32, 0.25); opacity: 0; transition: opacity 0.1s; pointer-events: none;
+}
+#t-stick.on { opacity: 1; }
+#t-knob { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); border: 4px solid var(--ink); }
+.t-btns { position: absolute; right: 18px; bottom: 22px; display: flex; gap: 14px; align-items: flex-end; pointer-events: auto; }
+.t-cam { position: absolute; right: 18px; top: 84px; display: flex; gap: 10px; pointer-events: auto; }
+.tb {
+  width: 104px; height: 104px; border-radius: 50%; border: 5px solid var(--ink); display: flex; align-items: center; justify-content: center;
+  font-size: 15px; color: #fff; box-shadow: 0 6px 0 var(--ink); opacity: 0.9;
+}
+.tb.jump { width: 124px; height: 124px; background: radial-gradient(circle at 35% 30%, #ffd54a, #f5b700); font-size: 18px; }
+.tb.pound { background: radial-gradient(circle at 35% 30%, #b98cff, #6a3fb0); margin-bottom: 46px; }
+.tb.small { width: 56px; height: 56px; font-size: 24px; background: rgba(255, 255, 255, 0.85); color: var(--ink); -webkit-text-stroke: 0; }
+.tb.on { transform: translateY(4px) scale(0.95); box-shadow: 0 2px 0 var(--ink); }
+@media (max-width: 700px) {
+  .pill { font-size: 20px; min-height: 42px; padding: 3px 10px 0; }
+  .pill.time { top: 66px; font-size: 18px; }
+  .heart { width: 22px; height: 20px; }
+  #hud-help { display: none; }
+}
